@@ -1,0 +1,21 @@
+[start]
+cmd = "gunicorn app:app --bind 0.0.0.0:$PORT --workers 2"
+```
+5. Click **"Commit changes"**
+6. Go to Railway → your project → click **"Redeploy"**
+
+---
+
+## Also double-check your repo root looks like this:
+```
+gokuls-netzone/
+├── app.py              ✅
+├── nixpacks.toml       ✅ (new file)
+├── Procfile            ✅
+├── requirements.txt    ✅
+├── railway.json        ✅
+├── render.yaml
+├── README.md
+└── static/
+    ├── index.html
+    └── admin.html
