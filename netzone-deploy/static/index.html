@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gokul's NetZone — Internet Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#00f5ff;--magenta:#ff006e;--yellow:#ffbe00;--green:#00ff88;--dark:#030810;--dark2:#060f1a;--dark3:#0a1628;--grid:rgba(0,245,255,0.04);--glow-cyan:0 0 20px rgba(0,245,255,0.5),0 0 60px rgba(0,245,255,0.2);--glow-magenta:0 0 20px rgba(255,0,110,0.5),0 0 60px rgba(255,0,110,0.2)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--dark);color:#c8e8f0;font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:crosshair}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;z-index:0;pointer-events:none}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);z-index:1;pointer-events:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 48px;background:rgba(3,8,16,0.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,245,255,0.15)}
+.nav-logo{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;color:var(--cyan);text-shadow:var(--glow-cyan);letter-spacing:.15em}
+.nav-logo span{color:var(--magenta)}
+nav ul{list-style:none;display:flex;gap:32px}
+nav ul a{text-decoration:none;color:#7aadbe;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+nav ul a:hover{color:var(--cyan);text-shadow:var(--glow-cyan)}
+.live-badge{display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--green);border:1px solid rgba(0,255,136,.3);padding:6px 14px;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1s infinite}
+
+/* HERO */
+#hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 10vw;overflow:hidden}
+.hero-glow{position:absolute;top:20%;right:-5%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,255,0.08) 0%,transparent 70%);animation:glowPulse 4s ease-in-out infinite}
+.hero-glow2{position:absolute;bottom:10%;left:40%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,0,110,0.07) 0%,transparent 70%);animation:glowPulse 6s ease-in-out infinite reverse}
+@keyframes glowPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.6}}
+.hero-tag{font-family:'Share Tech Mono',monospace;color:var(--magenta);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:20px;animation:fadeUp .8s ease both}
+.hero-title{font-family:'Orbitron',monospace;font-size:clamp(2.5rem,7vw,6rem);font-weight:900;line-height:1;color:#fff;text-shadow:0 0 40px rgba(0,245,255,0.3);animation:fadeUp .8s ease .1s both}
+.hero-title .c{color:var(--cyan)}.hero-title .m{color:var(--magenta)}
+.hero-sub{font-size:1.2rem;font-weight:300;color:#7aadbe;max-width:540px;margin:24px 0 40px;line-height:1.7;animation:fadeUp .8s ease .2s both}
+.hero-btns{display:flex;gap:16px;animation:fadeUp .8s ease .3s both}
+.btn-p{background:var(--cyan);color:var(--dark);border:none;padding:14px 36px;font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);cursor:pointer;transition:all .2s;box-shadow:var(--glow-cyan)}
+.btn-p:hover{background:#fff;transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--magenta);border:1px solid var(--magenta);padding:14px 36px;font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);cursor:pointer;transition:all .2s}
+.btn-s:hover{background:rgba(255,0,110,0.1);box-shadow:var(--glow-magenta);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:48px;margin-top:64px;animation:fadeUp .8s ease .4s both}
+.stat-num{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;color:var(--cyan);text-shadow:var(--glow-cyan)}
+.stat-label{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:#4a7a8a;margin-top:4px}
+
+/* TERMINAL */
+.hero-terminal{position:absolute;right:8vw;top:50%;transform:translateY(-50%);width:380px;background:rgba(6,15,26,.95);border:1px solid rgba(0,245,255,.2);border-radius:4px;overflow:hidden;box-shadow:var(--glow-cyan);animation:fadeUp 1s ease .5s both}
+.term-bar{background:rgba(0,245,255,.08);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(0,245,255,.1)}
+.td{width:10px;height:10px;border-radius:50%}
+.td:nth-child(1){background:var(--magenta)}.td:nth-child(2){background:var(--yellow)}.td:nth-child(3){background:var(--green)}
+.term-title{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:#4a7a8a;margin-left:8px}
+.term-body{padding:20px;font-family:'Share Tech Mono',monospace;font-size:.78rem;line-height:2}
+.tl{color:#4a8a7a}.tc{color:var(--cyan)}.tm{color:var(--magenta)}.ty{color:var(--yellow)}.tw{color:#c8e8f0}.tg{color:var(--green)}
+.cursor{display:inline-block;width:8px;height:1em;background:var(--cyan);animation:blink 1s infinite;vertical-align:text-bottom;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+
+/* TICKER */
+.hours-bar{position:relative;z-index:2;background:rgba(0,245,255,.05);border-top:1px solid rgba(0,245,255,.12);border-bottom:1px solid rgba(0,245,255,.12);padding:14px 0;overflow:hidden}
+.ticker-wrap{display:flex;animation:ticker 30s linear infinite;white-space:nowrap}
+.ticker-item{font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.2em;color:var(--cyan);padding:0 48px;opacity:.8}
+.ticker-item span{color:var(--yellow)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* LIVE SEATS */
+#seats{position:relative;z-index:2;padding:100px 8vw;background:var(--dark2)}
+.section-tag{font-family:'Share Tech Mono',monospace;color:var(--magenta);font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;margin-bottom:12px;text-align:center}
+.section-title{font-family:'Orbitron',monospace;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:900;color:#fff;text-align:center;margin-bottom:16px}
+.section-title span{color:var(--cyan)}
+.seat-legend{display:flex;justify-content:center;gap:32px;margin:24px 0 40px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:10px;font-family:'Share Tech Mono',monospace;font-size:.75rem;letter-spacing:.1em;color:#7aadbe}
+.legend-dot{width:14px;height:14px;border-radius:2px}
+.ld-available{background:rgba(0,255,136,.3);border:1px solid var(--green)}
+.ld-occupied{background:rgba(255,0,110,.3);border:1px solid var(--magenta)}
+.ld-gaming{background:rgba(0,245,255,.3);border:1px solid var(--cyan)}
+.seat-summary{display:flex;justify-content:center;gap:40px;margin-bottom:48px;flex-wrap:wrap}
+.sum-card{text-align:center;padding:20px 32px;background:rgba(6,15,26,.8);border:1px solid rgba(0,245,255,.1);clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.sum-num{font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900}
+.sum-num.green{color:var(--green);text-shadow:0 0 20px rgba(0,255,136,.5)}
+.sum-num.red{color:var(--magenta);text-shadow:var(--glow-magenta)}
+.sum-num.cyan{color:var(--cyan);text-shadow:var(--glow-cyan)}
+.sum-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#4a7a8a;margin-top:6px}
+.seats-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:800px;margin:0 auto}
+.seat-btn{aspect-ratio:1;border-radius:4px;border:none;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:.65rem;font-weight:600;transition:all .2s;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.seat-btn.available{background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.4);color:var(--green)}
+.seat-btn.available:hover{background:rgba(0,255,136,.2);box-shadow:0 0 12px rgba(0,255,136,.3);transform:scale(1.1)}
+.seat-btn.occupied{background:rgba(255,0,110,.15);border:1px solid rgba(255,0,110,.4);color:var(--magenta);cursor:not-allowed}
+.seat-btn.gaming.available{background:rgba(0,245,255,.1);border:1px solid rgba(0,245,255,.4);color:var(--cyan)}
+.seat-btn.gaming.available:hover{background:rgba(0,245,255,.2);box-shadow:0 0 12px rgba(0,245,255,.3);transform:scale(1.1)}
+.seat-type-icon{font-size:1rem}
+.seat-id{font-size:.55rem;opacity:.7}
+
+/* SERVICES */
+#services{position:relative;z-index:2;padding:100px 8vw;background:var(--dark)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{background:rgba(6,15,26,.8);border:1px solid rgba(0,245,255,.1);padding:36px 28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);transform:scaleX(0);transition:transform .5s}
+.service-card:hover{border-color:rgba(0,245,255,.35);transform:translateY(-6px)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{font-size:2.5rem;margin-bottom:20px;display:block}
+.service-card h3{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:var(--cyan);letter-spacing:.1em;margin-bottom:12px;text-transform:uppercase}
+.service-card p{color:#6a9aaa;font-size:.95rem;line-height:1.7;font-weight:300}
+.service-price{margin-top:20px;font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;color:var(--yellow)}
+.service-price span{font-size:.7rem;color:#4a7a8a;font-weight:400}
+
+/* PRICING */
+#pricing{position:relative;z-index:2;padding:100px 8vw;background:var(--dark2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto}
+.plan-card{background:rgba(3,8,16,.9);border:1px solid rgba(0,245,255,.12);padding:40px 32px;text-align:center;position:relative;transition:all .3s;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
+.plan-card.featured{border-color:var(--cyan);background:rgba(0,245,255,.04);box-shadow:var(--glow-cyan);transform:scale(1.05)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--cyan);color:var(--dark);font-family:'Orbitron',monospace;font-size:.65rem;font-weight:700;letter-spacing:.2em;padding:4px 16px;text-transform:uppercase;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+.plan-name{font-family:'Orbitron',monospace;font-size:.85rem;font-weight:700;color:#7aadbe;letter-spacing:.25em;text-transform:uppercase;margin-bottom:20px}
+.plan-price{font-family:'Orbitron',monospace;font-size:3rem;font-weight:900;color:var(--cyan);text-shadow:var(--glow-cyan);line-height:1}
+.plan-price sup{font-size:1.2rem;vertical-align:top;margin-top:10px;display:inline-block}
+.plan-price sub{font-size:.7rem;color:#4a7a8a}
+.plan-features{list-style:none;margin:28px 0;text-align:left}
+.plan-features li{padding:8px 0;color:#6a9aaa;font-size:.9rem;border-bottom:1px solid rgba(0,245,255,.06);display:flex;align-items:center;gap:10px}
+.plan-features li::before{content:'▸';color:var(--cyan);font-size:.7rem}
+.plan-btn{width:100%;padding:12px;background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-family:'Orbitron',monospace;font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .2s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.plan-btn:hover,.plan-card.featured .plan-btn{background:var(--cyan);color:var(--dark);box-shadow:var(--glow-cyan)}
+
+/* BOOKING */
+#booking{position:relative;z-index:2;padding:100px 8vw;background:var(--dark3)}
+.booking-wrap{max-width:700px;margin:0 auto}
+.form-group{margin-bottom:20px}
+.form-group label{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.2em;color:var(--magenta);text-transform:uppercase;display:block;margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(6,15,26,.9);border:1px solid rgba(0,245,255,.15);color:#c8e8f0;font-family:'Rajdhani',sans-serif;font-size:1rem;padding:12px 16px;outline:none;transition:border-color .2s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+.form-group select{clip-path:none;border-radius:2px}
+.form-group textarea{clip-path:none;resize:vertical;min-height:100px}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,245,255,.15)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#2a4a5a}
+.form-group select option{background:var(--dark2)}
+.submit-btn{width:100%;background:linear-gradient(90deg,var(--cyan),rgba(0,245,255,.7));color:var(--dark);border:none;padding:14px;font-family:'Orbitron',monospace;font-size:.85rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);box-shadow:var(--glow-cyan)}
+.submit-btn:hover{background:#fff;transform:translateY(-2px)}
+.form-success{display:none;text-align:center;padding:40px;background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.3);font-family:'Orbitron',monospace;color:var(--green)}
+.form-success .tick{font-size:3rem;margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* ABOUT */
+#about{position:relative;z-index:2;padding:100px 8vw;background:var(--dark2);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-frame{width:100%;aspect-ratio:4/3;background:rgba(0,245,255,.03);border:1px solid rgba(0,245,255,.15);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,32px 100%,0 calc(100% - 32px))}
+.about-frame-content{text-align:center;padding:40px}
+.owner-avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,rgba(0,245,255,.2),rgba(255,0,110,.2));border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-size:3rem;margin:0 auto 20px;box-shadow:var(--glow-cyan);animation:avatarPulse 3s ease-in-out infinite}
+@keyframes avatarPulse{0%,100%{box-shadow:var(--glow-cyan)}50%{box-shadow:0 0 40px rgba(0,245,255,.8),0 0 80px rgba(0,245,255,.4)}}
+.owner-name{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:var(--cyan);text-shadow:var(--glow-cyan);letter-spacing:.15em}
+.owner-title{font-family:'Share Tech Mono',monospace;color:var(--magenta);font-size:.8rem;letter-spacing:.2em;margin-top:6px}
+.corner-deco{position:absolute;width:30px;height:30px;border-color:var(--cyan);border-style:solid;opacity:.5}
+.corner-deco.tl{top:12px;left:12px;border-width:2px 0 0 2px}.corner-deco.tr{top:12px;right:12px;border-width:2px 2px 0 0}
+.corner-deco.bl{bottom:12px;left:12px;border-width:0 0 2px 2px}.corner-deco.br{bottom:12px;right:12px;border-width:0 2px 2px 0}
+.about-text h2{font-family:'Orbitron',monospace;font-size:clamp(1.4rem,2.5vw,2.2rem);font-weight:900;color:#fff;margin-bottom:24px;line-height:1.2}
+.about-text h2 span{color:var(--cyan)}
+.about-text p{color:#6a9aaa;line-height:1.8;margin-bottom:16px;font-size:1rem;font-weight:300}
+.about-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.badge{background:rgba(0,245,255,.06);border:1px solid rgba(0,245,255,.2);color:var(--cyan);font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.15em;padding:6px 14px;text-transform:uppercase;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+
+/* FOOTER */
+footer{position:relative;z-index:2;background:var(--dark);border-top:1px solid rgba(0,245,255,.1);padding:40px 8vw;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;color:var(--cyan);text-shadow:var(--glow-cyan);letter-spacing:.15em}
+.footer-logo span{color:var(--magenta)}
+footer p{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:#2a4a5a;letter-spacing:.1em}
+.social-links{display:flex;gap:16px}
+.social-link{width:38px;height:38px;background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.15);display:flex;align-items:center;justify-content:center;font-size:1rem;text-decoration:none;color:var(--cyan);transition:all .2s;clip-path:polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)}
+.social-link:hover{background:rgba(0,245,255,.12);box-shadow:var(--glow-cyan);transform:translateY(-2px)}
+
+/* TOAST */
+.toast{position:fixed;bottom:32px;right:32px;z-index:999;background:rgba(6,15,26,.95);border:1px solid var(--green);color:var(--green);font-family:'Share Tech Mono',monospace;font-size:.8rem;letter-spacing:.1em;padding:14px 24px;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);box-shadow:0 0 20px rgba(0,255,136,.3);transform:translateY(100px);opacity:0;transition:all .3s}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* SEAT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--dark2);border:1px solid var(--cyan);padding:40px;width:360px;box-shadow:var(--glow-cyan);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));position:relative}
+.modal h3{font-family:'Orbitron',monospace;color:var(--cyan);font-size:1.1rem;margin-bottom:24px;letter-spacing:.1em}
+.modal-input{width:100%;background:rgba(3,8,16,.9);border:1px solid rgba(0,245,255,.2);color:#c8e8f0;font-family:'Rajdhani',sans-serif;font-size:1rem;padding:10px 14px;outline:none;margin-bottom:16px}
+.modal-input:focus{border-color:var(--cyan)}
+.modal-btns{display:flex;gap:12px}
+.modal-btn{flex:1;padding:10px;border:none;font-family:'Orbitron',monospace;font-size:.75rem;font-weight:700;letter-spacing:.1em;cursor:pointer;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);transition:all .2s}
+.modal-btn.confirm{background:var(--cyan);color:var(--dark)}
+.modal-btn.cancel{background:transparent;border:1px solid rgba(0,245,255,.3);color:#7aadbe}
+.modal-btn:hover{opacity:.85}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#4a7a8a;font-size:1.2rem;cursor:pointer}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){nav{padding:14px 24px}nav ul{display:none}#hero{padding:80px 6vw 60px}.hero-terminal{display:none}.hero-stats{gap:24px}.services-grid,.pricing-grid{grid-template-columns:1fr}.plan-card.featured{transform:none}#about{grid-template-columns:1fr;gap:40px;padding:80px 6vw}.seats-grid{grid-template-columns:repeat(5,1fr)}.form-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:20px;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">GOKUL<span>'S</span> NETZONE</div>
+  <ul>
+    <li><a href="#seats">Live Seats</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#booking">Book Now</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="live-badge"><div class="live-dot"></div> <span id="nav-avail">-- seats free</span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-tag">// EST. 2024 — PREMIUM INTERNET CAFÉ — TAMIL NADU</div>
+  <h1 class="hero-title">GOKUL<span class="m">'S</span><br><span class="c">NETZONE</span></h1>
+  <p class="hero-sub">Your ultimate digital hub — blazing-fast internet, premium gaming rigs, and a connected community. All in one place.</p>
+  <div class="hero-btns">
+    <a href="#seats" class="btn-p">Check Availability</a>
+    <a href="#booking" class="btn-s">Book a Seat</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" id="stat-avail">--</div><div class="stat-label">Seats Free</div></div>
+    <div class="stat"><div class="stat-num">1Gbps</div><div class="stat-label">Fiber Speed</div></div>
+    <div class="stat"><div class="stat-num" id="stat-visitors">--</div><div class="stat-label">Total Served</div></div>
+  </div>
+  <div class="hero-terminal">
+    <div class="term-bar"><div class="td"></div><div class="td"></div><div class="td"></div><span class="term-title">netzone_status.sh</span></div>
+    <div class="term-body">
+      <div class="tl">$ ./check_status</div>
+      <div><span class="tc">[ OK ]</span> <span class="tw">Fiber uplink</span> <span class="ty">1000 Mbps ↑</span></div>
+      <div><span class="tc">[ OK ]</span> <span class="tw">Gaming stations</span> <span class="ty" id="t-gaming">-- rigs</span></div>
+      <div><span class="tc">[ OK ]</span> <span class="tw">Browse stations</span> <span class="ty" id="t-browse">-- free</span></div>
+      <div><span class="tc">[ OK ]</span> <span class="tw">Printing service</span> <span class="tg">online</span></div>
+      <div><span class="tc">[ OK ]</span> <span class="tw">CCTV security</span> <span class="tg">live</span></div>
+      <div class="tl" style="margin-top:8px">$ uptime_status</div>
+      <div><span class="ty" id="t-time">--:--:--</span> <span class="tw">— all systems nominal</span></div>
+      <div><span class="tm">owner@netzone:~$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="hours-bar">
+  <div class="ticker-wrap" id="ticker-wrap">
+    <span class="ticker-item">⚡ 1 GBPS FIBER CONNECTION</span>
+    <span class="ticker-item">🖨️ PRINT · SCAN · XEROX</span>
+    <span class="ticker-item">☕ SNACKS & BEVERAGES</span>
+    <span class="ticker-item">📍 OWNED BY <span>GOKUL</span> — OPEN 24/7</span>
+    <span class="ticker-item">⚡ 1 GBPS FIBER CONNECTION</span>
+    <span class="ticker-item">🖨️ PRINT · SCAN · XEROX</span>
+    <span class="ticker-item">☕ SNACKS & BEVERAGES</span>
+    <span class="ticker-item">📍 OWNED BY <span>GOKUL</span> — OPEN 24/7</span>
+  </div>
+</div>
+
+<!-- LIVE SEATS -->
+<section id="seats">
+  <div class="section-tag">// LIVE — UPDATES EVERY 10 SECONDS</div>
+  <h2 class="section-title">SEAT <span>AVAILABILITY</span></h2>
+  <div class="seat-legend">
+    <div class="legend-item"><div class="legend-dot ld-available"></div>Browse — Available</div>
+    <div class="legend-item"><div class="legend-dot ld-gaming"></div>Gaming — Available</div>
+    <div class="legend-item"><div class="legend-dot ld-occupied"></div>Occupied</div>
+  </div>
+  <div class="seat-summary">
+    <div class="sum-card"><div class="sum-num green" id="sum-avail">--</div><div class="sum-label">Available</div></div>
+    <div class="sum-card"><div class="sum-num red" id="sum-occ">--</div><div class="sum-label">Occupied</div></div>
+    <div class="sum-card"><div class="sum-num cyan" id="sum-gaming">--</div><div class="sum-label">Gaming Free</div></div>
+  </div>
+  <div class="seats-grid" id="seats-grid"></div>
+  <p style="text-align:center;margin-top:24px;font-family:'Share Tech Mono',monospace;font-size:.75rem;color:#2a4a5a;letter-spacing:.1em">
+    CLICK AN AVAILABLE SEAT TO MARK AS OCCUPIED · 🎮 = GAMING · 🖥️ = BROWSE
+  </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="text-align:center;margin-bottom:64px">
+    <div class="section-tag">// WHAT WE OFFER</div>
+    <h2 class="section-title">OUR <span>SERVICES</span></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">🖥️</span><h3>Internet Browsing</h3><p>Blazing-fast 1 Gbps fiber on modern systems. Browse, stream, download without limits.</p><div class="service-price">₹20 <span>/ hour</span></div></div>
+    <div class="service-card"><span class="service-icon">🎮</span><h3>Gaming Zone</h3><p>RTX-powered rigs, mechanical keyboards, 144Hz monitors. Compete at your best.</p><div class="service-price">₹40 <span>/ hour</span></div></div>
+    <div class="service-card"><span class="service-icon">🖨️</span><h3>Print & Scan</h3><p>Color & B/W printing, scanning, photocopying, lamination, and spiral binding.</p><div class="service-price">₹2 <span>/ page (B&W)</span></div></div>
+    <div class="service-card"><span class="service-icon">📝</span><h3>DTP & Design</h3><p>Resume making, poster design, data entry, and certificate printing.</p><div class="service-price">₹50 <span>/ document</span></div></div>
+    <div class="service-card"><span class="service-icon">📶</span><h3>Wi-Fi Access</h3><p>Connect your own device to our premium Wi-Fi. No speed compromise.</p><div class="service-price">₹15 <span>/ hour</span></div></div>
+    <div class="service-card"><span class="service-icon">🎓</span><h3>Student Support</h3><p>Online exam booking, govt portals, college applications — we guide you.</p><div class="service-price">₹30 <span>/ session</span></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div style="text-align:center;margin-bottom:64px">
+    <div class="section-tag">// MEMBERSHIP PLANS</div>
+    <h2 class="section-title">CHOOSE YOUR <span>PLAN</span></h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan-card"><div class="plan-name">Basic</div><div class="plan-price"><sup>₹</sup>199<sub>/month</sub></div><ul class="plan-features"><li>5 hours internet browsing</li><li>Standard speed access</li><li>10 B&W print pages</li><li>Wi-Fi access included</li><li>Valid 30 days</li></ul><button class="plan-btn" onclick="scrollToBook('Basic')">Get Started</button></div>
+    <div class="plan-card featured"><div class="plan-badge">Most Popular</div><div class="plan-name">Power User</div><div class="plan-price"><sup>₹</sup>499<sub>/month</sub></div><ul class="plan-features"><li>20 hours internet + gaming</li><li>Priority 1 Gbps speed</li><li>30 print pages (color/B&W)</li><li>1 free DTP session</li><li>Snack discount 10%</li><li>Valid 30 days</li></ul><button class="plan-btn" onclick="scrollToBook('Power User')">Get Started</button></div>
+    <div class="plan-card"><div class="plan-name">Unlimited</div><div class="plan-price"><sup>₹</sup>999<sub>/month</sub></div><ul class="plan-features"><li>Unlimited internet access</li><li>10 hours gaming priority</li><li>100 print pages included</li><li>3 free DTP sessions</li><li>Snack discount 20%</li><li>Dedicated workstation</li></ul><button class="plan-btn" onclick="scrollToBook('Unlimited')">Get Started</button></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div style="text-align:center;margin-bottom:48px">
+    <div class="section-tag">// RESERVE YOUR SPOT</div>
+    <h2 class="section-title">BOOK A <span>SEAT</span></h2>
+  </div>
+  <div class="booking-wrap">
+    <div id="booking-form">
+      <div class="form-grid">
+        <div class="form-group"><label>Your Name</label><input type="text" id="b-name" placeholder="Enter your name"></div>
+        <div class="form-group"><label>Phone Number</label><input type="text" id="b-phone" placeholder="+91 XXXXX XXXXX"></div>
+      </div>
+      <div class="form-group"><label>Session Type</label>
+        <select id="b-type">
+          <option value="browsing">Internet Browsing — ₹20/hr</option>
+          <option value="gaming">Gaming Zone — ₹40/hr</option>
+          <option value="wifi">Wi-Fi Access — ₹15/hr</option>
+          <option value="dtp">DTP & Design — ₹50/doc</option>
+          <option value="basic">Basic Plan — ₹199/mo</option>
+          <option value="power">Power User Plan — ₹499/mo</option>
+          <option value="unlimited">Unlimited Plan — ₹999/mo</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message (Optional)</label><textarea id="b-msg" placeholder="Any special requirements?"></textarea></div>
+      <button class="submit-btn" onclick="submitBooking()">CONFIRM BOOKING</button>
+    </div>
+    <div class="form-success" id="booking-success">
+      <div class="tick">✅</div>
+      <div style="font-size:1.2rem;margin-bottom:8px">BOOKING CONFIRMED!</div>
+      <div id="success-msg" style="font-family:'Rajdhani',sans-serif;color:#7aadbe;font-size:1rem;margin-top:8px"></div>
+      <button class="plan-btn" style="margin-top:24px;width:200px" onclick="resetForm()">BOOK AGAIN</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-frame">
+      <div class="corner-deco tl"></div><div class="corner-deco tr"></div><div class="corner-deco bl"></div><div class="corner-deco br"></div>
+      <div class="about-frame-content">
+        <div class="owner-avatar">👨‍💻</div>
+        <div class="owner-name">GOKUL</div>
+        <div class="owner-title">// FOUNDER & OWNER</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">// OUR STORY</div>
+    <h2>BUILT FOR THE <span>COMMUNITY</span></h2>
+    <p>Hi, I'm Gokul — founder of NetZone Internet Café. What started as a small dream has grown into the go-to digital hub for students, gamers, and professionals in our neighbourhood.</p>
+    <p>We believe everyone deserves access to fast, reliable internet and a comfortable space to work, learn, and play. With premium hardware, round-the-clock availability, and friendly service, we're here for you.</p>
+    <p>Whether you're submitting an assignment, grinding ranked matches, or printing your resume — NetZone has your back.</p>
+    <div class="about-badges">
+      <span class="badge">UPI Accepted</span><span class="badge">AC Interior</span><span class="badge">CCTV Secured</span><span class="badge">Student Friendly</span><span class="badge">Tamil Nadu</span><span class="badge">Open 24/7</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">GOKUL<span>'S</span> NETZONE</div>
+  <p>© 2024 Gokul's NetZone — Tamil Nadu · All Rights Reserved</p>
+  <div class="social-links">
+    <a class="social-link" href="#">📘</a><a class="social-link" href="#">📸</a><a class="social-link" href="#">💬</a>
+  </div>
+</footer>
+
+<!-- SEAT MODAL -->
+<div class="modal-overlay" id="seatModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>// OCCUPY SEAT <span id="modal-seat-id"></span></h3>
+    <p style="color:#6a9aaa;font-size:.9rem;margin-bottom:20px;font-family:'Rajdhani',sans-serif">Enter customer name to mark seat as occupied:</p>
+    <input type="text" class="modal-input" id="modal-name" placeholder="Customer name (optional)">
+    <div class="modal-btns">
+      <button class="modal-btn confirm" onclick="confirmSeat()">CONFIRM</button>
+      <button class="modal-btn cancel" onclick="closeModal()">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+let selectedSeatId = null;
+let currentStats = {};
+
+async function fetchStats() {
+  try {
+    const r = await fetch('/api/stats');
+    currentStats = await r.json();
+    document.getElementById('stat-avail').textContent = currentStats.available;
+    document.getElementById('stat-visitors').textContent = (currentStats.total_visitors||0).toLocaleString();
+    document.getElementById('nav-avail').textContent = currentStats.available + ' seats free';
+    document.getElementById('sum-avail').textContent = currentStats.available;
+    document.getElementById('sum-occ').textContent = currentStats.occupied;
+    document.getElementById('sum-gaming').textContent = currentStats.gaming_free;
+    document.getElementById('t-gaming').textContent = currentStats.gaming_free + ' free rigs';
+    document.getElementById('t-browse').textContent = currentStats.browsing_free + ' free';
+  } catch(e){}
+}
+
+async function fetchSeats() {
+  try {
+    const r = await fetch('/api/seats');
+    const seats = await r.json();
+    renderSeats(seats);
+  } catch(e){}
+}
+
+async function fetchTicker() {
+  try {
+    const r = await fetch('/api/ticker');
+    const data = await r.json();
+    const wrap = document.getElementById('ticker-wrap');
+    const msgs = [...data.messages, ...data.messages];
+    wrap.innerHTML = msgs.map(m => `<span class="ticker-item">${m}</span>`).join('');
+  } catch(e){}
+}
+
+function renderSeats(seats) {
+  const grid = document.getElementById('seats-grid');
+  grid.innerHTML = seats.map(s => {
+    const isGaming = s.type === 'gaming';
+    const isOcc = s.status === 'occupied';
+    const icon = isGaming ? '🎮' : '🖥️';
+    const cls = `seat-btn ${s.type} ${s.status}`;
+    const title = isOcc ? `Seat ${s.id} — Occupied${s.user ? ' by ' + s.user : ''}` : `Seat ${s.id} — ${isGaming ? 'Gaming' : 'Browse'} — Available`;
+    return `<button class="${cls}" onclick="${isOcc ? '' : `openModal(${s.id})`}" title="${title}">
+      <span class="seat-type-icon">${isOcc ? '🔴' : icon}</span>
+      <span class="seat-id">${s.id}</span>
+    </button>`;
+  }).join('');
+}
+
+function openModal(seatId) {
+  selectedSeatId = seatId;
+  document.getElementById('modal-seat-id').textContent = '#' + seatId;
+  document.getElementById('modal-name').value = '';
+  document.getElementById('seatModal').classList.add('open');
+  setTimeout(() => document.getElementById('modal-name').focus(), 100);
+}
+
+function closeModal() {
+  document.getElementById('seatModal').classList.remove('open');
+  selectedSeatId = null;
+}
+
+async function confirmSeat() {
+  if (!selectedSeatId) return;
+  const name = document.getElementById('modal-name').value.trim() || null;
+  try {
+    await fetch(`/api/seats/${selectedSeatId}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({status: 'occupied', user: name})
+    });
+    showToast(`✓ SEAT ${selectedSeatId} MARKED AS OCCUPIED`);
+    closeModal();
+    fetchSeats();
+    fetchStats();
+  } catch(e){ showToast('ERROR — TRY AGAIN'); }
+}
+
+async function submitBooking() {
+  const name = document.getElementById('b-name').value.trim();
+  const phone = document.getElementById('b-phone').value.trim();
+  const type = document.getElementById('b-type').value;
+  const msg = document.getElementById('b-msg').value.trim();
+  if (!name) { showToast('⚠ PLEASE ENTER YOUR NAME'); return; }
+  if (!phone) { showToast('⚠ PLEASE ENTER YOUR PHONE'); return; }
+  try {
+    const r = await fetch('/api/book', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, phone, type, message: msg})
+    });
+    const data = await r.json();
+    if (data.success) {
+      document.getElementById('booking-form').style.display = 'none';
+      const s = document.getElementById('booking-success');
+      s.style.display = 'block';
+      document.getElementById('success-msg').textContent = `Hi ${name}! Your booking for ${type} has been received. We'll confirm on ${phone} shortly.`;
+    }
+  } catch(e) { showToast('ERROR — TRY AGAIN'); }
+}
+
+function resetForm() {
+  document.getElementById('booking-form').style.display = 'block';
+  document.getElementById('booking-success').style.display = 'none';
+  document.getElementById('b-name').value = '';
+  document.getElementById('b-phone').value = '';
+  document.getElementById('b-msg').value = '';
+}
+
+function scrollToBook(plan) {
+  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+  document.getElementById('b-msg').value = `Interested in ${plan} membership plan.`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('t-time').textContent = now.toLocaleTimeString('en-IN', {hour12: false});
+}
+
+// Close modal on backdrop click
+document.getElementById('seatModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Keyboard shortcut
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Init
+fetchStats();
+fetchSeats();
+fetchTicker();
+updateClock();
+setInterval(fetchStats, 10000);
+setInterval(fetchSeats, 10000);
+setInterval(fetchTicker, 30000);
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetZone Admin — Gokul's Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#00f5ff;--magenta:#ff006e;--yellow:#ffbe00;--green:#00ff88;--dark:#030810;--dark2:#060f1a;--dark3:#0a1628}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:#c8e8f0;font-family:'Rajdhani',sans-serif;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);background-size:40px 40px;z-index:0;pointer-events:none}
+.admin-wrap{position:relative;z-index:1;padding:32px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid rgba(0,245,255,0.15)}
+.admin-logo{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:var(--cyan);text-shadow:0 0 20px rgba(0,245,255,0.5)}
+.admin-logo span{color:var(--magenta)}
+.header-right{display:flex;gap:16px;align-items:center}
+.admin-badge{font-family:'Share Tech Mono',monospace;font-size:.7rem;background:rgba(255,0,110,.1);border:1px solid rgba(255,0,110,.3);color:var(--magenta);padding:6px 14px;letter-spacing:.15em}
+.back-btn{font-family:'Share Tech Mono',monospace;font-size:.7rem;background:transparent;border:1px solid rgba(0,245,255,.3);color:var(--cyan);padding:6px 14px;cursor:pointer;text-decoration:none;letter-spacing:.1em}
+.back-btn:hover{background:rgba(0,245,255,.08)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+.stat-card{background:rgba(6,15,26,.8);border:1px solid rgba(0,245,255,.1);padding:24px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.stat-card .num{font-family:'Orbitron',monospace;font-size:2.4rem;font-weight:900;line-height:1}
+.stat-card .lbl{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:.15em;color:#4a7a8a;margin-top:8px;text-transform:uppercase}
+.nc{color:var(--cyan)}.nm{color:var(--magenta)}.ng{color:var(--green)}.ny{color:var(--yellow)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{background:rgba(6,15,26,.8);border:1px solid rgba(0,245,255,.1);padding:28px}
+.panel-title{font-family:'Orbitron',monospace;font-size:.9rem;font-weight:700;color:var(--cyan);letter-spacing:.15em;margin-bottom:24px;text-transform:uppercase;border-bottom:1px solid rgba(0,245,255,.1);padding-bottom:14px}
+.seats-mini{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.seat-m{aspect-ratio:1;border-radius:3px;border:none;cursor:pointer;font-size:.6rem;font-family:'Share Tech Mono',monospace;display:flex;align-items:center;justify-content:center;transition:all .15s;position:relative}
+.seat-m.available{background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.3);color:var(--green)}
+.seat-m.available:hover{background:rgba(0,255,136,.25);transform:scale(1.1)}
+.seat-m.occupied{background:rgba(255,0,110,.15);border:1px solid rgba(255,0,110,.4);color:var(--magenta);cursor:pointer}
+.seat-m.occupied:hover{background:rgba(255,0,110,.25);transform:scale(1.1)}
+.seat-m.gaming.available{background:rgba(0,245,255,.1);border:1px solid rgba(0,245,255,.3);color:var(--cyan)}
+.seat-m.gaming.available:hover{background:rgba(0,245,255,.2)}
+.booking-list{max-height:320px;overflow-y:auto}
+.booking-list::-webkit-scrollbar{width:4px}
+.booking-list::-webkit-scrollbar-track{background:transparent}
+.booking-list::-webkit-scrollbar-thumb{background:rgba(0,245,255,.2)}
+.booking-item{padding:14px;border-bottom:1px solid rgba(0,245,255,.06);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.booking-item:last-child{border-bottom:none}
+.b-name{font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;color:#c8e8f0}
+.b-phone{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:#4a7a8a;margin-top:3px}
+.b-type{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:.1em;color:var(--yellow);text-transform:uppercase}
+.b-time{font-size:.75rem;color:#2a4a5a;text-align:right;white-space:nowrap}
+.b-status{font-family:'Share Tech Mono',monospace;font-size:.65rem;padding:3px 8px;border:1px solid;margin-top:4px;text-align:center}
+.b-status.pending{color:var(--yellow);border-color:rgba(255,190,0,.3)}
+.free-btn{background:transparent;border:1px solid rgba(0,255,136,.4);color:var(--green);font-family:'Share Tech Mono',monospace;font-size:.65rem;padding:4px 10px;cursor:pointer;letter-spacing:.08em;white-space:nowrap}
+.free-btn:hover{background:rgba(0,255,136,.1)}
+.refresh-btn{background:transparent;border:1px solid rgba(0,245,255,.3);color:var(--cyan);font-family:'Share Tech Mono',monospace;font-size:.7rem;padding:6px 14px;cursor:pointer;letter-spacing:.1em;margin-left:auto;display:block}
+.refresh-btn:hover{background:rgba(0,245,255,.08)}
+.empty-state{text-align:center;padding:40px;font-family:'Share Tech Mono',monospace;font-size:.8rem;color:#2a4a5a;letter-spacing:.1em}
+.toast{position:fixed;bottom:24px;right:24px;z-index:999;background:rgba(6,15,26,.95);border:1px solid var(--green);color:var(--green);font-family:'Share Tech Mono',monospace;font-size:.8rem;padding:12px 20px;transform:translateY(80px);opacity:0;transition:all .3s}
+.toast.show{transform:translateY(0);opacity:1}
+@keyframes blink{50%{opacity:0}}
+.live-ind{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1s infinite;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <header>
+    <div class="admin-logo">GOKUL<span>'S</span> NETZONE <span style="color:#4a7a8a;font-size:.8rem;margin-left:8px">// ADMIN</span></div>
+    <div class="header-right">
+      <span style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:#4a7a8a"><span class="live-ind"></span>LIVE — <span id="last-update">--:--</span></span>
+      <span class="admin-badge">GOKUL DASHBOARD</span>
+      <a href="/" class="back-btn">← MAIN SITE</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="num ng" id="a-avail">--</div><div class="lbl">Seats Available</div></div>
+    <div class="stat-card"><div class="num nm" id="a-occ">--</div><div class="lbl">Seats Occupied</div></div>
+    <div class="stat-card"><div class="num nc" id="a-gaming">--</div><div class="lbl">Gaming Free</div></div>
+    <div class="stat-card"><div class="num ny" id="a-visitors">--</div><div class="lbl">Today's Visitors</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">🖥️ SEAT MAP — CLICK TO TOGGLE</div>
+      <div class="seats-mini" id="admin-seats"></div>
+      <div style="display:flex;gap:16px;margin-top:16px;font-family:'Share Tech Mono',monospace;font-size:.7rem;color:#4a7a8a">
+        <span>🟢 Available (Browse)</span>
+        <span style="color:var(--cyan)">🔵 Gaming</span>
+        <span style="color:var(--magenta)">🔴 Occupied</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">📋 RECENT BOOKINGS <button class="refresh-btn" onclick="fetchBookings()">↻ REFRESH</button></div>
+      <div class="booking-list" id="booking-list"><div class="empty-state">LOADING...</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+async function fetchStats() {
+  try {
+    const r = await fetch('/api/stats');
+    const d = await r.json();
+    document.getElementById('a-avail').textContent = d.available;
+    document.getElementById('a-occ').textContent = d.occupied;
+    document.getElementById('a-gaming').textContent = d.gaming_free;
+    document.getElementById('a-visitors').textContent = d.today_visitors;
+    document.getElementById('last-update').textContent = new Date().toLocaleTimeString('en-IN',{hour12:false});
+  } catch(e){}
+}
+
+async function fetchSeats() {
+  try {
+    const r = await fetch('/api/seats');
+    const seats = await r.json();
+    const grid = document.getElementById('admin-seats');
+    grid.innerHTML = seats.map(s => {
+      const isOcc = s.status === 'occupied';
+      const isGaming = s.type === 'gaming';
+      return `<button class="seat-m ${s.type} ${s.status}" onclick="toggleSeat(${s.id},'${s.status}')" title="Seat ${s.id} — ${s.status}${s.user?' ('+s.user+')':''}">
+        ${isOcc ? '✕' : (isGaming ? '◈' : '○')}
+      </button>`;
+    }).join('');
+  } catch(e){}
+}
+
+async function toggleSeat(id, current) {
+  const newStatus = current === 'occupied' ? 'available' : 'occupied';
+  try {
+    await fetch(`/api/seats/${id}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({status: newStatus})
+    });
+    showToast(newStatus === 'available' ? `✓ SEAT ${id} FREED` : `✓ SEAT ${id} OCCUPIED`);
+    fetchSeats();
+    fetchStats();
+  } catch(e){}
+}
+
+async function fetchBookings() {
+  try {
+    const r = await fetch('/api/bookings');
+    const bookings = await r.json();
+    const list = document.getElementById('booking-list');
+    if (!bookings.length) {
+      list.innerHTML = '<div class="empty-state">NO BOOKINGS YET</div>';
+      return;
+    }
+    list.innerHTML = [...bookings].reverse().map(b => `
+      <div class="booking-item">
+        <div>
+          <div class="b-name">${b.name}</div>
+          <div class="b-phone">${b.phone}</div>
+          ${b.message ? `<div style="font-size:.75rem;color:#4a7a8a;margin-top:2px">${b.message}</div>` : ''}
+        </div>
+        <div style="text-align:right">
+          <div class="b-type">${b.type}</div>
+          <div class="b-time">${b.time}</div>
+          <div class="b-status pending">PENDING</div>
+        </div>
+      </div>
+    `).join('');
+  } catch(e){}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+fetchStats();
+fetchSeats();
+fetchBookings();
+setInterval(fetchStats, 8000);
+setInterval(fetchSeats, 8000);
+</script>
+</body>
+</html>
